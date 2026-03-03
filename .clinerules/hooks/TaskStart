@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v jq >/dev/null 2>&1; then
+  echo '{"cancel":false}'
+  exit 0
+fi
+
+workspace=$(echo "$INPUT" | jq -r '.workspacePath // empty')
+if [[ -n "$workspace" && -f "$workspace/.project-context" ]]; then
+  context=$(tr '\n' ' ' < "$workspace/.project-context" | sed 's/"/\\"/g')
+  echo "{\"cancel\":false,\"contextModification\":\"Project context: $context\"}"
+  exit 0
+fi
+
+echo '{"cancel":false}'

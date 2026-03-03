@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: bash scripts/verify-lab.sh
+      - run: bash scripts/verify-skill.sh
+      - run: bash scripts/verify-enterprise-labs.sh
+      - run: bash scripts/eval-workshop.sh

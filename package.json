@@ -1,0 +1,24 @@
+{
+  "name": "cline-agent-first-workshop",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Agent-first Cline workshop repo with complete hands-on labs",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run -w @workshop/shared build && npm run -w @workshop/api build && npm run -w @workshop/web build",
+    "test": "npm run -w @workshop/shared test && npm run -w @workshop/api test && npm run -w @workshop/web test",
+    "lint": "npm run -w @workshop/shared lint && npm run -w @workshop/shared build && npm run -w @workshop/api lint && npm run -w @workshop/web lint",
+    "check": "npm run lint && npm run test && bash scripts/check-workshop.sh && bash scripts/verify-enterprise-labs.sh",
+    "verify:lab": "bash scripts/verify-lab.sh",
+    "verify:skill": "bash scripts/verify-skill.sh",
+    "verify:enterprise": "bash scripts/verify-enterprise-labs.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "typescript": "^5.8.2"
+  }
+}

@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+.next/
+out/
+
+# Environment and secrets
+.env
+.env.*
+
+# Generated or large artifacts
+*.min.js
+*.map
+*.sqlite
+*.parquet
+*.csv
+
+# Keep docs and labs visible for workshop context
+!README.md
+!docs/**
+!labs/**
+!.clinerules/**
+!.cline/**

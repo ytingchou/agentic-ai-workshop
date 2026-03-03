@@ -1,0 +1,15 @@
+{
+  "name": "@workshop/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@workshop/shared": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test dist/tests/app.test.js",
+    "start": "node dist/src/main.js"
+  }
+}

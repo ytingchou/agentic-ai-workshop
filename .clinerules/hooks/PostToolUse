@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v jq >/dev/null 2>&1; then
+  echo '{"cancel":false}'
+  exit 0
+fi
+
+tool_name=$(echo "$INPUT" | jq -r '.toolName // empty')
+
+if [[ "$tool_name" == "write_to_file" || "$tool_name" == "replace_in_file" ]]; then
+  echo '{"cancel":false,"contextModification":"Reminder: run workspace lint/tests before final response."}'
+  exit 0
+fi
+
+echo '{"cancel":false}'

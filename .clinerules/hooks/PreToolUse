@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! command -v jq >/dev/null 2>&1; then
+  echo '{"cancel":false}'
+  exit 0
+fi
+
+tool_name=$(echo "$INPUT" | jq -r '.toolName // empty')
+file_path=$(echo "$INPUT" | jq -r '.toolInput.file_path // empty')
+command=$(echo "$INPUT" | jq -r '.toolInput.command // empty')
+
+# Guardrail: enforce TypeScript in web/api source directories.
+if [[ "$tool_name" == "write_to_file" || "$tool_name" == "replace_in_file" ]]; then
+  if [[ "$file_path" =~ ^apps/(web|api)/src/.*\.js$ ]]; then
+    echo '{"cancel":true,"reason":"Use TypeScript (.ts) in apps/web/src and apps/api/src."}'
+    exit 0
+  fi
+fi
+
+# Guardrail: block destructive git cleanup patterns.
+if [[ "$tool_name" == "execute_command" ]]; then
+  if [[ "$command" =~ git[[:space:]]+reset[[:space:]]+--hard|rm[[:space:]]+-rf[[:space:]]+/ ]]; then
+    echo '{"cancel":true,"reason":"Blocked destructive command by workshop PreToolUse hook."}'
+    exit 0
+  fi
+fi
+
+echo '{"cancel":false}'
